@@ -1,0 +1,40 @@
+<project>
+    <!-- Proyecto: Pruebas Funcionales con Selenium IDE y Exportación a Código Java -->
+    <!-- Desarrollador: Roberto Rivas Lopez -->
+    <modelVersion>4.0.0</modelVersion>
+    <name>Pruebas Funcionales con Selenium IDE y Exportación a Código Java</name>
+    <description>Automatización de pruebas funcionales con Selenium IDE y exportación a código Java. Desarrollador: Roberto Rivas Lopez</description>
+    <groupId>com.tiendabego</groupId>
+    <artifactId>tienda-bego-pruebas</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <!-- Selenium -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.23.0</version>
+        </dependency>
+
+        <!-- TestNG -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.10.2</version>
+        </dependency>
+
+        <!-- WebDriverManager -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>5.9.2</version>
+        </dependency>
+    </dependencies>
+
+
+</project>

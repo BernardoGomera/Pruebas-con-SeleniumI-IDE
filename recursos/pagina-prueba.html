@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda de BeGo - Acceso</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root {
+            --bg: #f6fffb;
+            --panel: #004d40;
+            --accent: #ff7043;
+            --accent-dark: #e65a2e;
+            --text: #102027;
+            --border-soft: #d0d0d0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 36px;
+            margin: 0;
+        }
+        .panel {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 24px;
+            margin: 0 auto;
+            max-width: 820px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+        }
+        header h1 {
+            margin: 0;
+            color: var(--panel);
+            letter-spacing: 0.6px;
+            font-size: 1.9rem;
+        }
+        header p {
+            margin: 6px 0 18px 0;
+            opacity: 0.82;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            margin-top: 6px;
+            font-size: 0.95rem;
+        }
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 16px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+        button:hover { background: var(--accent-dark); }
+        button:disabled {
+            background: #bdbdbd;
+            cursor: not-allowed;
+        }
+        .btn-secundario {
+            background: transparent;
+            color: var(--panel);
+            border: 1px solid var(--panel);
+            margin-left: 8px;
+        }
+        .btn-secundario:hover {
+            background: rgba(0, 77, 64, 0.08);
+        }
+        .catalogo-list {
+            margin-top: 26px;
+        }
+        .titulo-catalogo {
+            color: var(--panel);
+            margin-top: 14px;
+            font-size: 1.6rem;
+        }
+        .descripcion {
+            margin: 6px 0 18px 0;
+            opacity: 0.8;
+        }
+        .form-producto {
+            border: 1px solid rgba(0, 77, 64, 0.12);
+            border-radius: 10px;
+            padding: 18px;
+            background: rgba(0, 77, 64, 0.03);
+        }
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .acciones-form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .acciones-form button { margin-top: 0; }
+        .btn-secundario { margin-top: 0; }
+        .busqueda, .acciones-extra {
+            margin-top: 24px;
+            border: 1px solid rgba(0, 77, 64, 0.12);
+            border-radius: 10px;
+            padding: 18px;
+            background: rgba(0, 77, 64, 0.02);
+        }
+        .grupo-busqueda {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .grupo-busqueda input {
+            flex: 1 1 220px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(16, 32, 39, 0.08);
+            text-align: left;
+        }
+        th {
+            background: rgba(0, 77, 64, 0.06);
+            font-weight: 600;
+        }
+        tr:hover td {
+            background: rgba(0, 77, 64, 0.05);
+        }
+        .tabla-vacia {
+            text-align: center;
+            font-style: italic;
+            color: #546e7a;
+        }
+        .btn-accion {
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .btn-accion.eliminar {
+            background: #ff5252;
+        }
+        .btn-accion.eliminar:hover {
+            background: #d32f2f;
+        }
+        .mensaje {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+        }
+        .mensaje.error {
+            background: #ffe6e6;
+            color: #a8071a;
+            border-color: #ffa4a4;
+        }
+        .mensaje.exito {
+            background: #e7f6ef;
+            color: #0b6630;
+            border-color: #89d2a6;
+        }
+        .mensaje.advertencia {
+            background: #fff7e6;
+            color: #ad6800;
+            border-color: #ffd591;
+        }
+        .mensaje.informativo {
+            background: #e6f7ff;
+            color: #096dd9;
+            border-color: #91d5ff;
+        }
+        .registro-panel {
+            margin-top: 18px;
+            border: 1px dashed rgba(16, 32, 39, 0.2);
+            padding: 18px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .registro-panel h3 {
+            margin-top: 0;
+            color: var(--panel);
+        }
+        .registro-panel form {
+            display: grid;
+            gap: 10px;
+        }
+        .registro-panel button {
+            margin-top: 0;
+        }
+        .hidden { display: none !important; }
+        @media (max-width: 768px) {
+            body { padding: 24px; }
+            .grid-form { grid-template-columns: 1fr; }
+            .grupo-busqueda { flex-direction: column; }
+            .grupo-busqueda input, .grupo-busqueda button { width: 100%; }
+            .acciones-form { flex-direction: column; align-items: stretch; }
+            .acciones-form button { width: 100%; margin-bottom: 10px; }
+            .btn-secundario { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <section class="panel">
+        <header>
+            <h1>Tienda de BeGo</h1>
+            <p>Accede para administrar el catálogo de productos y validar los flujos CRUD.</p>
+        </header>
+
+        <div id="mensajeLogin" class="mensaje hidden"></div>
+
+        <form id="formAcceso" onsubmit="return entrarUsuario();">
+            <label for="usuarioInput">Correo o usuario</label>
+            <input id="usuarioInput" name="usuarioInput" type="text" placeholder="ej: ana@ejemplo.com" autocomplete="username">
+
+            <label for="claveInput">Clave</label>
+            <input id="claveInput" name="claveInput" type="password" placeholder="********" autocomplete="current-password">
+
+            <button id="btnEntrar" type="submit">Entrar</button>
+            <button id="btnMostrarRegistro" type="button" class="btn-secundario" onclick="mostrarFormularioRegistro();">Registrar usuario</button>
+        </form>
+
+        <div id="registroUsuarioPanel" class="registro-panel hidden">
+            <h3>Registrar nuevo acceso</h3>
+            <p>Genera una nueva cuenta para ingresar al área de productos.</p>
+            <form id="formRegistro" onsubmit="return registrarUsuario();" novalidate>
+                <label for="registroUsuarioInput">Usuario</label>
+                <input id="registroUsuarioInput" type="text" placeholder="Nombre de usuario" autocomplete="username">
+                <label for="registroClaveInput">Clave</label>
+                <input id="registroClaveInput" type="password" placeholder="********" autocomplete="new-password">
+                <label for="registroConfirmacionInput">Confirmar clave</label>
+                <input id="registroConfirmacionInput" type="password" placeholder="********" autocomplete="new-password">
+                <button id="btnRegistrarUsuario" type="submit">Guardar cuenta</button>
+            </form>
+            <div id="mensajeRegistro" class="mensaje hidden"></div>
+        </div>
+
+        <div id="catalogoBego" class="catalogo-list hidden" data-testid="seccion-productos">
+            <h2 class="titulo-catalogo">Gestión de Productos</h2>
+            <p class="descripcion">Registra, consulta, actualiza y elimina artículos para mantener el inventario al día.</p>
+
+            <form id="formProducto" class="form-producto" onsubmit="return guardarProducto();" data-testid="form-producto" novalidate>
+                <input type="hidden" id="productoIdEdicion">
+                <div class="grid-form">
+                    <div class="campo">
+                        <label for="productoNombre">Nombre del producto</label>
+                        <input id="productoNombre" name="productoNombre" type="text" maxlength="40" placeholder="ej: Kit Creativo" data-testid="input-nombre">
+                    </div>
+                    <div class="campo">
+                        <label for="productoPrecio">Precio (USD)</label>
+                        <input id="productoPrecio" name="productoPrecio" type="number" step="0.01" min="1" max="1000" placeholder="ej: 75.50" data-testid="input-precio">
+                    </div>
+                    <div class="campo">
+                        <label for="productoCantidad">Cantidad</label>
+                        <input id="productoCantidad" name="productoCantidad" type="number" min="1" max="50" placeholder="ej: 10" data-testid="input-cantidad">
+                    </div>
+                </div>
+                <div class="acciones-form">
+                    <button id="btnGuardarProducto" type="submit" data-testid="btn-guardar">Guardar producto</button>
+                    <button id="btnCancelarEdicion" type="button" class="btn-secundario hidden" onclick="cancelarEdicion();" data-testid="btn-cancelar">Cancelar edición</button>
+                </div>
+            </form>
+
+            <div class="busqueda">
+                <label for="busquedaProducto">Buscar producto</label>
+                <div class="grupo-busqueda">
+                    <input id="busquedaProducto" type="text" placeholder="Nombre del producto" data-testid="input-busqueda">
+                    <button id="btnBuscarProducto" type="button" onclick="buscarProducto();" data-testid="btn-buscar">Buscar</button>
+                    <button id="btnLimpiarBusqueda" type="button" class="btn-secundario" onclick="limpiarBusqueda();" data-testid="btn-limpiar">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="acciones-extra">
+                <label for="nombreEliminar">Eliminar producto por nombre exacto</label>
+                <div class="grupo-busqueda">
+                    <input id="nombreEliminar" type="text" placeholder="Nombre exacto a eliminar" data-testid="input-eliminar">
+                    <button id="btnEliminarPorNombre" type="button" onclick="eliminarProductoPorNombre();" data-testid="btn-eliminar-nombre">Eliminar por nombre</button>
+                </div>
+            </div>
+
+            <div id="resultadoBusqueda" class="mensaje hidden" data-testid="mensaje-busqueda"></div>
+            <div id="alertaCRUD" class="mensaje hidden" data-testid="mensaje-crud"></div>
+
+            <table id="tablaProductos" data-testid="tabla-productos">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio (USD)</th>
+                        <th>Cantidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyProductos">
+                    <tr>
+                        <td colspan="4" class="tabla-vacia" data-testid="fila-vacia">No hay productos registrados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script>
+        const usuariosRegistrados = [{ usuario: 'usuarioPrueba', clave: 'contrasenaPrueba' }];
+        const productos = [];
+        let productoEnEdicion = null;
+        let formularioRegistroVisible = false;
+
+        function mostrarMensajeLogin(texto, tipo = 'error') {
+            const contenedor = document.getElementById('mensajeLogin');
+            contenedor.textContent = texto;
+            contenedor.className = `mensaje ${tipo}`;
+            contenedor.classList.remove('hidden');
+        }
+
+        function limpiarMensajeLogin() {
+            const contenedor = document.getElementById('mensajeLogin');
+            contenedor.className = 'mensaje hidden';
+            contenedor.textContent = '';
+        }
+
+        function entrarUsuario() {
+            const usr = document.getElementById('usuarioInput').value.trim();
+            const pwd = document.getElementById('claveInput').value.trim();
+
+            if (!usr || !pwd) {
+                mostrarMensajeLogin('Usuario y clave son obligatorios.');
+                return false;
+            }
+
+            const registro = buscarUsuario(usr);
+            if (registro && pwd === registro.clave) {
+                limpiarMensajeLogin();
+                document.getElementById('formAcceso').classList.add('hidden');
+                const seccion = document.getElementById('catalogoBego');
+                seccion.classList.remove('hidden');
+                cancelarEdicion();
+                renderProductos();
+            } else {
+                mostrarMensajeLogin('Credenciales inválidas, por favor intente nuevamente.');
+            }
+            return false;
+        }
+
+        function mostrarFormularioRegistro() {
+            const panel = document.getElementById('registroUsuarioPanel');
+            panel.classList.toggle('hidden');
+            formularioRegistroVisible = !formularioRegistroVisible;
+            if (!formularioRegistroVisible) {
+                document.getElementById('formRegistro').reset();
+                limpiarMensajeRegistro();
+            }
+        }
+
+        function mostrarMensajeRegistro(texto, tipo = 'informativo') {
+            const contenedor = document.getElementById('mensajeRegistro');
+            contenedor.textContent = texto;
+            contenedor.className = `mensaje ${tipo}`;
+            contenedor.classList.remove('hidden');
+        }
+
+        function limpiarMensajeRegistro() {
+            const contenedor = document.getElementById('mensajeRegistro');
+            contenedor.className = 'mensaje hidden';
+            contenedor.textContent = '';
+        }
+
+        function registrarUsuario() {
+            const usuario = document.getElementById('registroUsuarioInput').value.trim();
+            const clave = document.getElementById('registroClaveInput').value;
+            const confirmacion = document.getElementById('registroConfirmacionInput').value;
+
+            if (!usuario || !clave || !confirmacion) {
+                mostrarMensajeRegistro('Todos los campos del registro son obligatorios.', 'error');
+                return false;
+            }
+            if (clave !== confirmacion) {
+                mostrarMensajeRegistro('Las claves no coinciden.', 'error');
+                return false;
+            }
+            if (buscarUsuario(usuario)) {
+                mostrarMensajeRegistro('Ya existe una cuenta con ese nombre.', 'error');
+                return false;
+            }
+
+            usuariosRegistrados.push({ usuario, clave });
+            mostrarMensajeRegistro('Cuenta creada, ahora puedes ingresar con ella.', 'exito');
+            document.getElementById('formRegistro').reset();
+            return false;
+        }
+
+        function generarIdProducto() {
+            return `prod-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
+        }
+
+        function buscarUsuario(usuario) {
+            return usuariosRegistrados.find(u => u.usuario.toLowerCase() === usuario.toLowerCase());
+        }
+
+        function limpiarMensajesSecundarios() {
+            document.getElementById('alertaCRUD').className = 'mensaje hidden';
+            document.getElementById('alertaCRUD').textContent = '';
+            document.getElementById('resultadoBusqueda').className = 'mensaje hidden';
+            document.getElementById('resultadoBusqueda').textContent = '';
+        }
+
+        function validarProducto(nombre, precioTexto, cantidadTexto, precio, cantidad) {
+            if (!nombre || !precioTexto || !cantidadTexto) {
+                return { valido: false, mensaje: 'Todos los campos del formulario son obligatorios.' };
+            }
+            if (nombre.length < 3) {
+                return { valido: false, mensaje: 'El nombre debe tener al menos 3 caracteres.' };
+            }
+            if (nombre.length > 40) {
+                return { valido: false, mensaje: 'El nombre no debe superar los 40 caracteres.' };
+            }
+            if (!Number.isFinite(precio)) {
+                return { valido: false, mensaje: 'Ingrese un precio válido.' };
+            }
+            if (precio < 1 || precio > 1000) {
+                return { valido: false, mensaje: 'El precio debe estar entre 1 y 1000 USD.' };
+            }
+            if (!Number.isFinite(cantidad) || !Number.isInteger(cantidad)) {
+                return { valido: false, mensaje: 'La cantidad debe estar entre 1 y 50 unidades.' };
+            }
+            if (cantidad < 1 || cantidad > 50) {
+                return { valido: false, mensaje: 'La cantidad debe estar entre 1 y 50 unidades.' };
+            }
+            return { valido: true };
+        }
+
+        function guardarProducto() {
+            const nombre = document.getElementById('productoNombre').value.trim();
+            const precioTexto = document.getElementById('productoPrecio').value.trim();
+            const cantidadTexto = document.getElementById('productoCantidad').value.trim();
+            const precio = precioTexto ? Number(precioTexto) : NaN;
+            const cantidad = cantidadTexto ? Number(cantidadTexto) : NaN;
+
+            const validacion = validarProducto(nombre, precioTexto, cantidadTexto, precio, cantidad);
+            if (!validacion.valido) {
+                mostrarMensajeCRUD(validacion.mensaje, 'error');
+                return false;
+            }
+
+            if (productoEnEdicion) {
+                const producto = productos.find(p => p.id === productoEnEdicion);
+                if (producto) {
+                    producto.nombre = nombre;
+                    producto.precio = precio;
+                    producto.cantidad = cantidad;
+                    mostrarMensajeCRUD('Producto actualizado correctamente.', 'exito');
+                } else {
+                    mostrarMensajeCRUD('No se encontró el producto a actualizar.', 'error');
+                }
+            } else {
+                productos.push({
+                    id: generarIdProducto(),
+                    nombre,
+                    precio,
+                    cantidad
+                });
+                mostrarMensajeCRUD('Producto registrado exitosamente.', 'exito');
+            }
+
+            renderProductos();
+            cancelarEdicion();
+            limpiarBusqueda();
+            return false;
+        }
+
+        function renderProductos(lista = productos) {
+            const cuerpo = document.getElementById('tbodyProductos');
+            cuerpo.innerHTML = '';
+
+            if (!lista.length) {
+                const fila = document.createElement('tr');
+                const celda = document.createElement('td');
+                celda.colSpan = 4;
+                celda.textContent = 'No hay productos registrados.';
+                celda.className = 'tabla-vacia';
+                celda.setAttribute('data-testid', 'fila-vacia');
+                fila.appendChild(celda);
+                cuerpo.appendChild(fila);
+                return;
+            }
+
+            lista.forEach(producto => {
+                const fila = document.createElement('tr');
+                fila.id = `fila-${producto.id}`;
+                fila.setAttribute('data-id-producto', producto.id);
+                fila.setAttribute('data-nombre-producto', producto.nombre);
+
+                const celdaNombre = document.createElement('td');
+                celdaNombre.textContent = producto.nombre;
+                celdaNombre.setAttribute('data-testid', 'columna-nombre');
+
+                const celdaPrecio = document.createElement('td');
+                celdaPrecio.textContent = producto.precio.toFixed(2);
+                celdaPrecio.setAttribute('data-testid', 'columna-precio');
+
+                const celdaCantidad = document.createElement('td');
+                celdaCantidad.textContent = producto.cantidad.toString();
+                celdaCantidad.setAttribute('data-testid', 'columna-cantidad');
+
+                const celdaAcciones = document.createElement('td');
+                const btnEditar = document.createElement('button');
+                btnEditar.type = 'button';
+                btnEditar.textContent = 'Editar';
+                btnEditar.className = 'btn-accion';
+                btnEditar.setAttribute('data-accion', 'editar');
+                btnEditar.onclick = () => prepararEdicion(producto.id);
+
+                const btnEliminar = document.createElement('button');
+                btnEliminar.type = 'button';
+                btnEliminar.textContent = 'Eliminar';
+                btnEliminar.className = 'btn-accion eliminar';
+                btnEliminar.setAttribute('data-accion', 'eliminar');
+                btnEliminar.onclick = () => eliminarProducto(producto.id);
+
+                celdaAcciones.appendChild(btnEditar);
+                celdaAcciones.appendChild(btnEliminar);
+
+                fila.appendChild(celdaNombre);
+                fila.appendChild(celdaPrecio);
+                fila.appendChild(celdaCantidad);
+                fila.appendChild(celdaAcciones);
+
+                cuerpo.appendChild(fila);
+            });
+        }
+
+        function prepararEdicion(idProducto) {
+            const producto = productos.find(p => p.id === idProducto);
+            if (!producto) {
+                mostrarMensajeCRUD('No fue posible cargar la información del producto seleccionado.', 'error');
+                return;
+            }
+            productoEnEdicion = producto.id;
+            document.getElementById('productoIdEdicion').value = producto.id;
+            document.getElementById('productoNombre').value = producto.nombre;
+            document.getElementById('productoPrecio').value = producto.precio;
+            document.getElementById('productoCantidad').value = producto.cantidad;
+            document.getElementById('btnGuardarProducto').textContent = 'Actualizar producto';
+            document.getElementById('btnCancelarEdicion').classList.remove('hidden');
+            mostrarMensajeCRUD('Modo edición activado. Realiza los cambios y guarda para actualizar.', 'informativo');
+        }
+
+        function cancelarEdicion() {
+            productoEnEdicion = null;
+            document.getElementById('productoIdEdicion').value = '';
+            document.getElementById('productoNombre').value = '';
+            document.getElementById('productoPrecio').value = '';
+            document.getElementById('productoCantidad').value = '';
+            document.getElementById('btnGuardarProducto').textContent = 'Guardar producto';
+            document.getElementById('btnCancelarEdicion').classList.add('hidden');
+        }
+
+        function eliminarProducto(idProducto) {
+            const indice = productos.findIndex(p => p.id === idProducto);
+            if (indice === -1) {
+                mostrarMensajeCRUD('El producto seleccionado ya no existe en la lista.', 'advertencia');
+                return;
+            }
+            productos.splice(indice, 1);
+            mostrarMensajeCRUD('Producto eliminado correctamente.', 'exito');
+            if (productoEnEdicion === idProducto) {
+                cancelarEdicion();
+            }
+            renderProductos();
+            limpiarBusqueda();
+        }
+
+        function eliminarProductoPorNombre() {
+            const input = document.getElementById('nombreEliminar');
+            const nombre = input.value.trim();
+            if (!nombre) {
+                mostrarMensajeCRUD('Debe indicar el nombre exacto del producto a eliminar.', 'error');
+                return;
+            }
+            const indice = productos.findIndex(p => p.nombre.toLowerCase() === nombre.toLowerCase());
+            if (indice === -1) {
+                mostrarMensajeCRUD('No se encontró un producto con el nombre indicado.', 'advertencia');
+                return;
+            }
+            const idEliminado = productos[indice].id;
+            productos.splice(indice, 1);
+            mostrarMensajeCRUD(`Producto "${nombre}" eliminado exitosamente.`, 'exito');
+            if (productoEnEdicion === idEliminado) {
+                cancelarEdicion();
+            }
+            input.value = '';
+            renderProductos();
+            limpiarBusqueda();
+        }
+
+        function mostrarMensajeCRUD(texto, tipo) {
+            const alerta = document.getElementById('alertaCRUD');
+            alerta.textContent = texto;
+            alerta.className = `mensaje ${tipo}`;
+            alerta.classList.remove('hidden');
+        }
+
+        function buscarProducto() {
+            const criterio = document.getElementById('busquedaProducto').value.trim();
+            const resultado = document.getElementById('resultadoBusqueda');
+            if (criterio.length === 0) {
+                resultado.className = 'mensaje advertencia';
+                resultado.textContent = 'Ingrese un nombre para realizar la búsqueda.';
+                resultado.classList.remove('hidden');
+                renderProductos();
+                return;
+            }
+            if (criterio.length < 2) {
+                resultado.className = 'mensaje advertencia';
+                resultado.textContent = 'Para buscar, ingrese al menos 2 caracteres.';
+                resultado.classList.remove('hidden');
+                renderProductos();
+                return;
+            }
+            const coincidencias = productos.filter(p => p.nombre.toLowerCase().includes(criterio.toLowerCase()));
+            if (!coincidencias.length) {
+                resultado.className = 'mensaje error';
+                resultado.textContent = 'No se encontraron productos con los criterios indicados.';
+                resultado.classList.remove('hidden');
+                renderProductos();
+                return;
+            }
+            resultado.className = 'mensaje exito';
+            resultado.textContent = `Se encontraron ${coincidencias.length} producto(s) que coinciden con la búsqueda.`;
+            resultado.classList.remove('hidden');
+            renderProductos(coincidencias);
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById('busquedaProducto').value = '';
+            const resultado = document.getElementById('resultadoBusqueda');
+            resultado.className = 'mensaje hidden';
+            resultado.textContent = '';
+            renderProductos();
+        }
+
+        window.entrarUsuario = entrarUsuario;
+        window.guardarProducto = guardarProducto;
+        window.prepararEdicion = prepararEdicion;
+        window.cancelarEdicion = cancelarEdicion;
+        window.eliminarProducto = eliminarProducto;
+        window.eliminarProductoPorNombre = eliminarProductoPorNombre;
+        window.buscarProducto = buscarProducto;
+        window.limpiarBusqueda = limpiarBusqueda;
+        window.mostrarFormularioRegistro = mostrarFormularioRegistro;
+        window.registrarUsuario = registrarUsuario;
+    </script>
+</body>
+</html>
